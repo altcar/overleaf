@@ -7,7 +7,7 @@ on:
         description: "Also build sharelatex-base from source (slow, multi-GB TeX Live)"
         type: boolean
         required: false
-        default: false
+        default: true
   push:
     branches: [main]
     tags: ["v*"]
