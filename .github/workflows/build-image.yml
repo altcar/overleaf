@@ -42,7 +42,7 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Build base image from source (optional)
-        if: ${{ inputs.build_base }}
+        if: ${{ github.event_name == 'push' || inputs.build_base }}
         working-directory: server-ce
         env:
           OVERLEAF_BASE_BRANCH: ghcr.io/${{ github.repository_owner }}/overleaf-base:${{ github.ref_name }}
@@ -57,7 +57,7 @@ jobs:
       - name: Build Community Edition image from source
         working-directory: server-ce
         env:
-          OVERLEAF_BASE_TAG: ${{ inputs.build_base && format('ghcr.io/{0}/overleaf-base:{1}', github.repository_owner, github.sha) || 'sharelatex/sharelatex-base:latest' }}
+          OVERLEAF_BASE_TAG: ${{ (github.event_name == 'push' || inputs.build_base) && format('ghcr.io/{0}/overleaf-base:{1}', github.repository_owner, github.sha) || 'sharelatex/sharelatex-base:latest' }}
           OVERLEAF_BRANCH: ghcr.io/${{ github.repository_owner }}/overleaf:${{ github.ref_name }}
           OVERLEAF_TAG: ghcr.io/${{ github.repository_owner }}/overleaf:${{ github.sha }}
           OVERLEAF_LATEST: ghcr.io/${{ github.repository_owner }}/overleaf:latest
