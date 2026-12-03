@@ -50,6 +50,7 @@ jobs:
           OVERLEAF_BASE_LATEST: ghcr.io/${{ github.repository_owner }}/overleaf-base:latest
         run: |
           make build-base
+          docker tag "$OVERLEAF_BASE_TAG" "$OVERLEAF_BASE_LATEST"
           docker push "$OVERLEAF_BASE_BRANCH"
           docker push "$OVERLEAF_BASE_TAG"
           if [ "$GITHUB_REF_NAME" = "main" ]; then docker push "$OVERLEAF_BASE_LATEST"; fi
@@ -63,6 +64,7 @@ jobs:
           OVERLEAF_LATEST: ghcr.io/${{ github.repository_owner }}/overleaf:latest
         run: |
           make build-community
+          docker tag "$OVERLEAF_TAG" "$OVERLEAF_LATEST"
           docker push "$OVERLEAF_BRANCH"
           docker push "$OVERLEAF_TAG"
           if [ "$GITHUB_REF_NAME" = "main" ]; then docker push "$OVERLEAF_LATEST"; fi
